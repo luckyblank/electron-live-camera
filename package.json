@@ -1,7 +1,7 @@
 {
   "name": "electron-live-camera",
   "productName": "Live Camera Overlay",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Windows 录屏场景下使用的摄像头悬浮窗应用",
   "main": "main.js",
   "scripts": {
