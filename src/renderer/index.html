@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>摄像头悬浮窗</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" data-shape="circle" data-private="false" data-clickthrough="false">
+      <section class="camera-stage" aria-label="摄像头画面">
+        <div class="camera-frame">
+          <span class="frame-ring" aria-hidden="true"></span>
+          <video id="cameraVideo" class="camera-video" autoplay muted playsinline></video>
+
+          <div id="privacyMask" class="privacy-mask" aria-hidden="true">
+            <img class="privacy-logo" src="./app-icon-256.png" alt="" />
+            <p class="privacy-text">镜头正在打盹 zzZ</p>
+            <p class="privacy-sub">把鼠标移到旁边，点眼睛叫醒它～</p>
+          </div>
+
+          <div id="loadingState" class="mini-loader" aria-hidden="true">
+            <span class="spinner"></span>
+          </div>
+
+          <div id="emptyState" class="state-layer is-visible">
+            <div class="state-card">
+              <p class="eyebrow">Camera Overlay</p>
+              <h1 id="stateTitle">准备显示摄像头</h1>
+              <p id="stateMessage">应用会请求摄像头权限，用于在录屏时展示你的实时画面。</p>
+              <div class="state-actions">
+                <button id="startCameraButton" class="primary-button" type="button">开启摄像头</button>
+                <button id="openSettingsButton" class="ghost-button hidden" type="button">打开系统设置</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="clickThroughBadge" class="clickthrough-badge" aria-hidden="true">
+          点击穿透中 · Alt+Shift+T 退出
+        </div>
+
+        <button id="resizeGrip" class="resize-grip" type="button" aria-label="拖动缩放窗口" title="拖动缩放"></button>
+      </section>
+
+      <div id="onboarding" class="onboarding" aria-hidden="true">
+        <div class="onboarding-card" role="dialog" aria-label="使用引导">
+          <p class="eyebrow"><span id="obStep">1</span> / <span id="obTotal">5</span></p>
+          <h1 id="obTitle">欢迎使用摄像头悬浮窗</h1>
+          <p id="obDesc">录屏时把摄像头画面浮在屏幕上。用几步了解隐藏操作。</p>
+          <div class="onboarding-dots" id="obDots" aria-hidden="true"></div>
+          <div class="onboarding-actions">
+            <button id="obSkip" class="ghost-button" type="button">跳过</button>
+            <button id="obNext" class="primary-button" type="button">下一步</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

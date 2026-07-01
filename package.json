@@ -1,0 +1,53 @@
+{
+  "name": "electron-live-camera",
+  "productName": "Live Camera Overlay",
+  "version": "0.2.0",
+  "description": "Windows 录屏场景下使用的摄像头悬浮窗应用",
+  "main": "main.js",
+  "scripts": {
+    "start": "nodemon --exec electron . --dev",
+    "start:electron": "electron .",
+    "make-icon": "electron scripts/build-icon.js",
+    "build": "electron-builder",
+    "dist": "npm run build"
+  },
+  "author": "luckyblank",
+  "license": "MIT",
+  "build": {
+    "appId": "com.luckyblank.electronlivecamera",
+    "files": [
+      "**/*",
+      "!plan/**",
+      "!release-notes/**",
+      "!outer/*.dev.db"
+    ],
+    "win": {
+      "icon": "assets/app-icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true
+    },
+    "publish": null
+  },
+  "dependencies": {
+    "electron-log": "^5.4.4",
+    "electron-updater": "^6.8.9"
+  },
+  "devDependencies": {
+    "electron": "^36.2.1",
+    "electron-builder": "^26.0.12",
+    "electron-rebuild": "^3.2.9",
+    "gsap": "^3.15.0",
+    "nodemon": "^3.1.10"
+  }
+}

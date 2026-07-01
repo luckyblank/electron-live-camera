@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>控制面板</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./panel.css" />
+  </head>
+  <body>
+    <div class="panel-root" id="panelRoot" data-private="false" data-live="false">
+      <div class="panel-card" id="panelCard">
+        <div class="panel-top">
+          <div class="status-block">
+            <span class="status-dot" aria-hidden="true"></span>
+            <p id="statusText" class="status-text">等待权限</p>
+          </div>
+          <div class="window-actions">
+            <button id="topButton" class="tool-button" type="button" aria-label="窗口置顶" title="窗口置顶">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 5 H14 M10 9 V16 M7 12 L10 9 L13 12" /></svg>
+            </button>
+            <button id="privacyButton" class="tool-button" type="button" aria-label="遮挡画面" title="遮挡画面">
+              <svg class="icon-eye" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M1.5 10 C4.5 5.2 15.5 5.2 18.5 10 C15.5 14.8 4.5 14.8 1.5 10 Z" />
+                <circle cx="10" cy="10" r="2.6" />
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M1.5 10 C4 6.2 9 4.6 13 6.2 M18.5 10 C16.8 12.8 13.5 14.4 10 14.4" />
+                <path d="M3 3 L17 17" />
+              </svg>
+            </button>
+            <button id="clickThroughButton" class="tool-button" type="button" aria-label="点击穿透" title="点击穿透">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 L5 15.5 L8.4 11.8 L10.8 16.5 L12.6 15.6 L10.2 11 L15 10.2 Z" /></svg>
+            </button>
+            <button id="shortcutButton" class="tool-button" type="button" aria-label="快捷键说明" title="快捷键说明">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="5.5" width="16" height="9" rx="2" /><path d="M6 9 H6.01 M9 9 H9.01 M12 9 H12.01 M6 12 H14" /></svg>
+            </button>
+            <button id="closeButton" class="tool-button danger" type="button" aria-label="退出应用" title="退出应用">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 V9.5" /><path d="M6.2 6 A5 5 0 1 0 13.8 6" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <div class="control-group">
+            <span class="field-label">形状</span>
+            <div class="segmented" role="group" aria-label="切换画面形状">
+              <button class="segment-button" type="button" data-shape-option="circle">圆形</button>
+              <button class="segment-button" type="button" data-shape-option="rounded">圆角</button>
+              <button class="segment-button" type="button" data-shape-option="rectangle">矩形</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="field-label">比例</span>
+            <div class="control-row">
+              <div class="segmented compact" role="group" aria-label="切换画面比例">
+                <button class="segment-button" type="button" data-ratio-option="1:1">1:1</button>
+                <button class="segment-button" type="button" data-ratio-option="16:9">16:9</button>
+                <button class="segment-button" type="button" data-ratio-option="9:16">9:16</button>
+              </div>
+              <button id="mirrorButton" class="tool-button" type="button" aria-label="镜像翻转" title="镜像（水平翻转）">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 V17.5" stroke-dasharray="2 2" /><path d="M7.5 6 L3.5 10 L7.5 14 Z" /><path d="M12.5 6 L16.5 10 L12.5 14 Z" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-row align-end">
+            <div class="control-group">
+              <span class="field-label">位置</span>
+              <div class="position-grid" role="group" aria-label="切换窗口位置">
+                <button class="position-cell" type="button" data-position="top-left" aria-label="左上" title="左上"><i></i></button>
+                <button class="position-cell" type="button" data-position="top-center" aria-label="上中" title="上中"><i></i></button>
+                <button class="position-cell" type="button" data-position="top-right" aria-label="右上" title="右上"><i></i></button>
+                <button class="position-cell" type="button" data-position="center-left" aria-label="左中" title="左中"><i></i></button>
+                <button class="position-cell" type="button" data-position="center" aria-label="居中" title="居中"><i></i></button>
+                <button class="position-cell" type="button" data-position="center-right" aria-label="右中" title="右中"><i></i></button>
+                <button class="position-cell" type="button" data-position="bottom-left" aria-label="左下" title="左下"><i></i></button>
+                <button class="position-cell" type="button" data-position="bottom-center" aria-label="下中" title="下中"><i></i></button>
+                <button class="position-cell" type="button" data-position="bottom-right" aria-label="右下" title="右下"><i></i></button>
+              </div>
+            </div>
+
+            <div class="control-group grow">
+              <span class="field-label">透明度</span>
+              <input id="opacityRange" type="range" min="30" max="100" step="5" value="100" aria-label="画面透明度" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="field-label">画质</span>
+            <select id="filterSelect" aria-label="画质滤镜">
+              <option value="none">原图</option>
+              <option value="soft">柔和美颜</option>
+              <option value="bright">明亮</option>
+              <option value="lowlight">低光增强</option>
+              <option value="mono">黑白</option>
+              <option value="warm">暖色</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <span class="field-label">摄像头</span>
+            <select id="cameraSelect" aria-label="选择摄像头">
+              <option value="">默认摄像头</option>
+            </select>
+          </div>
+
+          <div id="shortcutSection" class="shortcut-section hidden">
+            <ul id="shortcutList" class="shortcut-list"></ul>
+            <p class="shortcut-note">提示：双击画面切换形状，滚轮缩放窗口。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./panel.js"></script>
+  </body>
+</html>
